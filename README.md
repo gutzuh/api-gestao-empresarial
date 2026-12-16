@@ -14,7 +14,7 @@ API REST para cadastros e operações essenciais de uma pequena empresa. Este re
 
 **Implementado no scaffold:** Python 3.12+, FastAPI, PostgreSQL, SQLAlchemy 2, psycopg e Docker Compose.
 
-**Stack planejada para evoluir o produto:** Alembic para migrations, Pydantic para contratos, PyJWT para JWT, pytest para testes e Redis apenas se cache ou limitação distribuída de requisições forem necessários. A escolha de FastAPI mantém uma API tipada e documentação OpenAPI automática; Redis não é requisito do MVP.
+**Stack planejada para evoluir o produto:** Alembic para migrations, Pydantic para contratos, PyJWT para JWT e Redis apenas se cache ou limitação distribuída de requisições forem necessários. A escolha de FastAPI mantém uma API tipada e documentação OpenAPI automática; Redis não é requisito do MVP.
 
 ## Executar com Docker
 
@@ -35,6 +35,8 @@ Endpoints iniciais:
 2. Crie e ative um ambiente virtual Python.
 3. Instale as dependências com `pip install -r requirements.txt`.
 4. Inicie a API com `uvicorn app.main:app --reload`.
+
+Para executar os testes de health/readiness: `pytest -q`. Eles simulam a disponibilidade do banco e não exigem PostgreSQL; o endpoint de readiness também deve ser validado manualmente com banco ativo no Docker Compose.
 
 O banco deve estar ativo antes de consultar `/health/ready`.
 
