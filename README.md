@@ -10,9 +10,11 @@ API REST para cadastros e operações essenciais de uma pequena empresa. Este re
 - Relatórios e logs de auditoria.
 - Documentação OpenAPI/Swagger.
 
-## Tecnologias
+## Stack
 
-Python 3.12+, FastAPI, PostgreSQL, SQLAlchemy 2, psycopg e Docker Compose.
+**Implementado no scaffold:** Python 3.12+, FastAPI, PostgreSQL, SQLAlchemy 2, psycopg e Docker Compose.
+
+**Stack planejada para evoluir o produto:** Alembic para migrations, Pydantic para contratos, PyJWT para JWT, pytest para testes e Redis apenas se cache ou limitação distribuída de requisições forem necessários. A escolha de FastAPI mantém uma API tipada e documentação OpenAPI automática; Redis não é requisito do MVP.
 
 ## Executar com Docker
 
@@ -46,12 +48,27 @@ compose.yaml
 Dockerfile
 ```
 
-## Próximos passos
+## Próximos passos detalhados
 
-1. Adicionar Alembic e migrations.
-2. Modelar usuários, empresas, produtos e movimentações.
-3. Implementar autenticação, autorização e auditoria.
-4. Adicionar testes automatizados para as regras de negócio.
+### Curto prazo
+1. Criar migrations Alembic e congelar um schema inicial versionado.
+2. Implementar empresas/tenant e usuários com papéis administradores, operadores e leitores.
+3. Adicionar autenticação JWT com renovação curta, logout seguro e validação por middleware.
+4. Criar CRUD de clientes, fornecedores e produtos com filtros, paginação e soft delete.
+5. Cobrir os endpoints com pytest e PostgreSQL isolado para testes de integração.
+
+### Médio prazo
+1. Modelar pedidos de compra/venda e movimentações de estoque com transações.
+2. Implementar logs de auditoria sem registrar dados sensíveis desnecessariamente.
+3. Adicionar relatórios por período de faturamento, compras, estoque e inadimplência.
+4. Configurar observabilidade com métricas HTTP, traces distribuídos e logs estruturados.
+5. Avaliar Redis apenas para cache compartilhado ou rate limiting distribuído.
+
+### Critérios antes de considerar produção
+- Separação segura de dados por empresa.
+- Migrações reversíveis, backups e política de retenção.
+- Testes de autorização, concorrência e falhas de banco.
+- Segredos gerenciados fora do repositório e HTTPS obrigatório.
 
 ## Segurança
 
